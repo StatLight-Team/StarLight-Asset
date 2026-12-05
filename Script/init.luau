@@ -1,6 +1,6 @@
 ---Hi
 StarLight = StarLight or {}
-StarLight.BaseUrl = "https://raw.githubusercontent.com/StarLight-scrpit/StarLight-Asset/refs/heads/main/"
+StarLight.BaseUrl = "https://raw.githubusercontent.com/StatLight-Team/StarLight-Asset/refs/heads/main/"
 StarLight.DefaultLocale = "en"
 
 local function SafeLoad(url, label)
