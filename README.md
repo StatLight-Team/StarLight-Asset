@@ -2,7 +2,7 @@
 
 - EspLibrary
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/StarLight-scrpit/StarLight-Asset/refs/heads/main/Script/EspLibrary.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/StarLight-scrpit/StarLight-Asset/refs/heads/main/Script/SL-ESP.luau"))()
 ```
 
 - NotifyLibrary
