@@ -16,7 +16,7 @@ pcall(function()
     if not pg then return end
     for _, g in ipairs(pg:GetChildren()) do
         local n = g.Name
-        if n:sub(1, 10) == "DiamondUI_" or n == "cm_menu" or n:sub(1, 8) == "Obsidian" then
+        if n:sub(1, 12) == "CrystalMoon_" or n == "cm_menu" or n:sub(1, 8) == "Obsidian" then
             g:Destroy()
         end
     end
@@ -184,8 +184,8 @@ end
 function Lib:SetAutoExecuteToggle(v)
     Lib.AESilent = true
     pcall(function()
-        if Library.Toggles.DiamondAutoExecute then
-            Library.Toggles.DiamondAutoExecute:SetValue(v and true or false)
+        if Library.Toggles.CrystalMoonAutoExecute then
+            Library.Toggles.CrystalMoonAutoExecute:SetValue(v and true or false)
         end
     end)
     Lib.AESilent = false
@@ -237,7 +237,7 @@ function Lib.IsOwnGui(g)
     if not g then return false end
     if g == Library.ScreenGui then return true end
     local n = g.Name
-    return n:sub(1, 10) == "DiamondUI_" or n:sub(1, 8) == "Obsidian"
+    return n:sub(1, 12) == "CrystalMoon_" or n:sub(1, 8) == "Obsidian"
 end
 
 function Lib:Unload() pcall(function() Library:Unload() end) end
@@ -777,7 +777,7 @@ function Window:AddSettingsTab(name, opts)
     })
     Library.ToggleKeybind = Library.Options.MenuKeybind
 
-    menu:AddToggle("DiamondAutoExecute", {
+    menu:AddToggle("CrystalMoonAutoExecute", {
         Text     = "Auto Execute",
         Default  = false,
         Tooltip  = "Reruns the script after every teleport",
@@ -833,7 +833,7 @@ function Lib:CreateWindow(a, b)
     local self = setmetatable({}, Window)
     self.Title        = tostring(o.Title or "Window")
     self.Subtitle     = tostring(o.Subtitle or "")
-    self.ConfigFolder = tostring(o.ConfigFolder or "DiamondHub")
+    self.ConfigFolder = tostring(o.ConfigFolder or "CrystalMoon")
     self.Flags        = {}
     self.Tabs         = {}
     self._uid         = 0
