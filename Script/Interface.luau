@@ -220,6 +220,9 @@ function Shell.open(cfg)
     end
 
     self:theme(cfg.theme or "Default")
+
+    self:wire(cfg.folder or "Shell", cfg.uiPage or "UI Settings")
+
     return self
 end
 
@@ -337,7 +340,6 @@ end
 function Proto:uiSettings(pageName, folder)
     local name = pageName or "UI Settings"
     local page = self.pages[name] or self:page(name, "settings")
-
     if self._uiSettingsBuilt then
         return page
     end
