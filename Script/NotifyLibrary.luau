@@ -4,6 +4,7 @@ Notification.DefaultVolume = 0.5
 Notification.DefaultStyle = "CrystalMoon"
 Notification.DoorsSoundId = 10469938989
 Notification.AbysallSoundId = 8784885431
+Notification.CrystalMoonIcon = "112316359565666"
 
 local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
@@ -48,6 +49,9 @@ end
 
 Notification.PlaySound = playSound
 
+-- ==============================
+-- STX
+-- ==============================
 function Notification.STX(self, opts)
 	opts = opts or {}
 	local Title = opts.Title or "Notification"
@@ -84,13 +88,14 @@ function Notification.STX(self, opts)
 
 	ambientShadow.Name = "ambientShadow"
 	ambientShadow.Parent = GUI
-	ambientShadow.BackgroundTransparency = 1
+	ambientShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+	ambientShadow.BackgroundTransparency = 1.000
 	ambientShadow.BorderSizePixel = 0
 	ambientShadow.Position = UDim2.new(0.91525954, 0, 0.936809778, 0)
 	ambientShadow.Size = UDim2.new(0, 0, 0, 0)
 	ambientShadow.Image = "rbxassetid://1316045217"
 	ambientShadow.ImageColor3 = Color3.fromRGB(0, 0, 0)
-	ambientShadow.ImageTransparency = 0.4
+	ambientShadow.ImageTransparency = 0.400
 	ambientShadow.ScaleType = Enum.ScaleType.Slice
 	ambientShadow.SliceCenter = Rect.new(10, 10, 118, 118)
 
@@ -112,7 +117,9 @@ function Notification.STX(self, opts)
 
 	WindowTitle.Name = "WindowTitle"
 	WindowTitle.Parent = Window
-	WindowTitle.BackgroundTransparency = 1
+	WindowTitle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	WindowTitle.BackgroundTransparency = 1.000
+	WindowTitle.BorderColor3 = Color3.fromRGB(27, 42, 53)
 	WindowTitle.BorderSizePixel = 0
 	WindowTitle.Position = UDim2.new(0, 8, 0, 2)
 	WindowTitle.Size = UDim2.new(0, 222, 0, 22)
@@ -120,12 +127,14 @@ function Notification.STX(self, opts)
 	WindowTitle.Font = Enum.Font.GothamSemibold
 	WindowTitle.Text = Title
 	WindowTitle.TextColor3 = Color3.fromRGB(220, 220, 220)
-	WindowTitle.TextSize = 12
+	WindowTitle.TextSize = 12.000
 	WindowTitle.TextXAlignment = Enum.TextXAlignment.Left
 
 	WindowDescription.Name = "WindowDescription"
 	WindowDescription.Parent = Window
-	WindowDescription.BackgroundTransparency = 1
+	WindowDescription.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	WindowDescription.BackgroundTransparency = 1.000
+	WindowDescription.BorderColor3 = Color3.fromRGB(27, 42, 53)
 	WindowDescription.BorderSizePixel = 0
 	WindowDescription.Position = UDim2.new(0, 8, 0, 34)
 	WindowDescription.Size = UDim2.new(0, 216, 0, 40)
@@ -133,7 +142,7 @@ function Notification.STX(self, opts)
 	WindowDescription.Font = Enum.Font.GothamSemibold
 	WindowDescription.Text = Description
 	WindowDescription.TextColor3 = Color3.fromRGB(180, 180, 180)
-	WindowDescription.TextSize = 12
+	WindowDescription.TextSize = 12.000
 	WindowDescription.TextWrapped = true
 	WindowDescription.TextXAlignment = Enum.TextXAlignment.Left
 	WindowDescription.TextYAlignment = Enum.TextYAlignment.Top
@@ -158,7 +167,8 @@ function Notification.STX(self, opts)
 		WindowTitle.Position = UDim2.new(0, 24, 0, 2)
 		local ImageButton = Instance.new("ImageButton")
 		ImageButton.Parent = Window
-		ImageButton.BackgroundTransparency = 1
+		ImageButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		ImageButton.BackgroundTransparency = 1.000
 		ImageButton.BorderSizePixel = 0
 		ImageButton.Position = UDim2.new(0, 4, 0, 4)
 		ImageButton.Size = UDim2.new(0, 18, 0, 18)
@@ -184,7 +194,8 @@ function Notification.STX(self, opts)
 		local Check = Instance.new("ImageButton")
 		Uncheck.Name = "Uncheck"
 		Uncheck.Parent = Window
-		Uncheck.BackgroundTransparency = 1
+		Uncheck.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		Uncheck.BackgroundTransparency = 1.000
 		Uncheck.BorderSizePixel = 0
 		Uncheck.Position = UDim2.new(0, 7, 0, 76)
 		Uncheck.Size = UDim2.new(0, 18, 0, 18)
@@ -194,7 +205,8 @@ function Notification.STX(self, opts)
 		Uncheck.ImageColor3 = Color3.fromRGB(255, 84, 84)
 		Check.Name = "Check"
 		Check.Parent = Window
-		Check.BackgroundTransparency = 1
+		Check.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		Check.BackgroundTransparency = 1.000
 		Check.BorderSizePixel = 0
 		Check.Position = UDim2.new(0, 28, 0, 76)
 		Check.Size = UDim2.new(0, 18, 0, 18)
@@ -224,6 +236,9 @@ function Notification.STX(self, opts)
 	end
 end
 
+-- ==============================
+-- Doors
+-- ==============================
 local DoorsState = nil
 
 local function initDoors(coreGui)
@@ -277,15 +292,10 @@ function Notification.Doors(self, opts)
 	if ds.activeCount >= ds.maxQueue then return end
 	ds.activeCount = ds.activeCount + 1
 
-	local soundId = opts.SoundId
-	if soundId == nil then soundId = self.DoorsSoundId end
-	if opts.Sound ~= false and soundId ~= false then
-		playSound(soundId)
-	end
-
 	local notification = Instance.new("Frame")
 	notification.Name = "Notification"
 	notification.Parent = ds.GUI
+	notification.BackgroundTransparency = 0
 	notification.BackgroundColor3 = Color3.new(1, 1, 1)
 	notification.BorderSizePixel = 0
 	notification.Size = UDim2.new(0, 280, 0, 62)
@@ -305,6 +315,7 @@ function Notification.Doors(self, opts)
 	iconBg.Name = "IconBackground"
 	iconBg.Parent = notification
 	iconBg.BackgroundColor3 = Color3.fromRGB(248, 248, 248)
+	iconBg.BackgroundTransparency = 0
 	iconBg.AnchorPoint = Vector2.new(0, 0.5)
 	iconBg.Position = UDim2.new(0, 4, 0.5, 0)
 	iconBg.Size = UDim2.new(0, 54, 0, 54)
@@ -320,7 +331,7 @@ function Notification.Doors(self, opts)
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
 	icon.Position = UDim2.new(0.5, 0, 0.5, 0)
 	icon.Size = UDim2.new(0, 46, 0, 46)
-	icon.Image = "rbxassetid://" .. Image
+	icon.Image = formatAssetId(Image) or ("rbxassetid://" .. tostring(Image))
 
 	local warningLabel = Instance.new("TextLabel")
 	warningLabel.Name = "WarningHeader"
@@ -360,6 +371,18 @@ function Notification.Doors(self, opts)
 	descLabel.TextWrapped = true
 	descLabel.Font = Enum.Font.Gotham
 
+	if opts.Sound ~= false then
+		local sid = opts.SoundId
+		if sid == nil then sid = self.DoorsSoundId end
+		if sid ~= false and sid ~= nil then
+			local sound = Instance.new("Sound")
+			sound.SoundId = formatAssetId(sid) or "rbxassetid://10469938989"
+			sound.Volume = 1
+			sound.Parent = notification
+			pcall(function() sound:Play() end)
+		end
+	end
+
 	notification:TweenPosition(UDim2.new(1, -300, 0, ds.nextY), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.35, true)
 
 	table.insert(ds.notifications, notification)
@@ -376,6 +399,9 @@ function Notification.Doors(self, opts)
 	end)
 end
 
+-- ==============================
+-- Abysall
+-- ==============================
 local AbysallScheme = {
 	BackgroundColor = Color3.fromRGB(30, 30, 30),
 	AccentColor = Color3.fromRGB(100, 150, 255),
@@ -384,6 +410,16 @@ local AbysallScheme = {
 
 local AbysallState = nil
 
+local function generateRandomString()
+	local chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+	local result = ""
+	for i = 1, 12 do
+		local idx = math.random(1, #chars)
+		result = result .. chars:sub(idx, idx)
+	end
+	return result
+end
+
 local function initAbysall(coreGui)
 	if AbysallState then return AbysallState end
 	AbysallState = {
@@ -391,7 +427,7 @@ local function initAbysall(coreGui)
 		Notifications = 1,
 		Container = Instance.new("ScreenGui"),
 	}
-	AbysallState.Container.Name = "AbysallNotify"
+	AbysallState.Container.Name = generateRandomString()
 	AbysallState.Container.Parent = coreGui
 	AbysallState.Container.DisplayOrder = 32767
 	AbysallState.Container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -419,7 +455,7 @@ function Notification.Abysall(self, a, b, c)
 	if not SoundMuted then
 		local playId = SoundId
 		if playId == nil then playId = self.AbysallSoundId end
-		if playId ~= false then
+		if playId ~= false and playId ~= nil then
 			playSound(playId)
 		end
 	end
@@ -467,6 +503,7 @@ function Notification.Abysall(self, a, b, c)
 
 		Title2.Name = "Title"
 		Title2.Parent = Notification2
+		Title2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		Title2.BackgroundTransparency = 1
 		Title2.Position = UDim2.new(0, 60, 0.155, 0)
 		Title2.Size = UDim2.new(0, 205, 0, 15)
@@ -478,6 +515,7 @@ function Notification.Abysall(self, a, b, c)
 
 		Description.Name = "Description"
 		Description.Parent = Notification2
+		Description.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 		Description.BackgroundTransparency = 1
 		Description.Position = UDim2.new(0, 60, 0.483, 0)
 		Description.Size = UDim2.new(0, 205, 0, 18)
@@ -543,24 +581,75 @@ function Notification.Abysall(self, a, b, c)
 	end)
 end
 
-local CrystalTheme = {
-	bgTop = Color3.fromRGB(34, 38, 74),
-	bgBottom = Color3.fromRGB(19, 21, 44),
-	stroke = Color3.fromRGB(150, 130, 255),
-	title = Color3.fromRGB(238, 242, 255),
-	message = Color3.fromRGB(158, 168, 208),
-	accent = Color3.fromRGB(126, 231, 255),
-	accentAlt = Color3.fromRGB(167, 139, 250),
-	track = Color3.fromRGB(255, 255, 255),
-	iconBg = Color3.fromRGB(52, 48, 104),
+-- ==============================
+-- CrystalMoon (new version)
+-- ==============================
+local crystalTweenService = TweenService
+local crystalPlayers = Players
+local crystalUserInputService = UserInputService
+
+local CrystalMoon = {}
+CrystalMoon.__index = CrystalMoon
+
+local crystalThemes = {
+	dark = {
+		bgTop = Color3.fromRGB(34, 38, 74),
+		bgBottom = Color3.fromRGB(19, 21, 44),
+		bgTransparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.45),
+			NumberSequenceKeypoint.new(1, 0.55),
+		}),
+		stroke = Color3.fromRGB(150, 130, 255),
+		strokeTransparency = 0.45,
+		title = Color3.fromRGB(238, 242, 255),
+		message = Color3.fromRGB(158, 168, 208),
+		textStroke = 1,
+		iconBg = Color3.fromRGB(52, 48, 104),
+		iconBgTransparency = 0.35,
+		iconStroke = Color3.fromRGB(150, 130, 255),
+		iconStrokeTransparency = 0.4,
+		iconGradTop = Color3.fromRGB(58, 52, 116),
+		iconGradBottom = Color3.fromRGB(34, 32, 72),
+		iconGradTransparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.4),
+			NumberSequenceKeypoint.new(1, 0.5),
+		}),
+		track = Color3.fromRGB(255, 255, 255),
+		trackTransparency = 0.86,
+	},
+	light = {
+		bgTop = Color3.fromRGB(255, 255, 255),
+		bgBottom = Color3.fromRGB(255, 255, 255),
+		bgTransparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		stroke = Color3.fromRGB(230, 230, 250),
+		strokeTransparency = 0.65,
+		title = Color3.fromRGB(255, 255, 255),
+		message = Color3.fromRGB(225, 230, 250),
+		textStroke = 0.35,
+		iconBg = Color3.fromRGB(80, 70, 140),
+		iconBgTransparency = 0.85,
+		iconStroke = Color3.fromRGB(200, 190, 255),
+		iconStrokeTransparency = 0.6,
+		iconGradTop = Color3.fromRGB(100, 90, 180),
+		iconGradBottom = Color3.fromRGB(70, 60, 140),
+		iconGradTransparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.8),
+			NumberSequenceKeypoint.new(1, 0.9),
+		}),
+		track = Color3.fromRGB(255, 255, 255),
+		trackTransparency = 0.9,
+	},
 }
 
-local CrystalDefaults = {
+local crystalDefaults = {
 	maxNotifications = 5,
 	defaultDuration = 4,
-	width = 360,
-	minWidth = 230,
-	maxWidth = 380,
+	width = 260,
+	minWidth = 180,
+	maxWidth = 280,
 	slideInTime = 0.45,
 	slideOutTime = 0.32,
 	repositionTime = 0.22,
@@ -569,35 +658,35 @@ local CrystalDefaults = {
 	displayOrder = 1000,
 }
 
-local CrystalMobileStyle = {
+local crystalMobileStyle = {
+	padding = 10,
+	gap = 6,
+	iconSize = 26,
+	titleSize = 13,
+	messageSize = 11,
+	cornerRadius = 10,
+	maxWidth = 240,
+}
+
+local crystalDesktopStyle = {
 	padding = 12,
 	gap = 8,
-	iconSize = 34,
-	titleSize = 15,
-	messageSize = 13,
-	cornerRadius = 14,
-	minWidth = 160,
+	iconSize = 30,
+	titleSize = 14,
+	messageSize = 12,
+	cornerRadius = 12,
+	maxWidth = 280,
 }
 
-local CrystalDesktopStyle = {
-	padding = 16,
-	gap = 10,
-	iconSize = 38,
-	titleSize = 16,
-	messageSize = 14,
-	cornerRadius = 16,
-	minWidth = 230,
-}
-
-local CrystalMoon = {}
-CrystalMoon.__index = CrystalMoon
+local crystalAccentColor = Color3.fromRGB(126, 231, 255)
+local crystalAccentAltColor = Color3.fromRGB(167, 139, 250)
 
 local function crystalDetectMobile()
-	local platform = UserInputService:GetPlatform()
+	local platform = crystalUserInputService:GetPlatform()
 	if platform == Enum.Platform.Android or platform == Enum.Platform.IOS then
 		return true
 	end
-	if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
+	if crystalUserInputService.TouchEnabled and not crystalUserInputService.KeyboardEnabled then
 		return true
 	end
 	return false
@@ -633,37 +722,85 @@ local function crystalMakeStroke(parent, color, transparency, thickness)
 	return s
 end
 
-function CrystalMoon.new(config, coreGui)
+local function crystalApplyThemeToItem(item, t)
+	if item.bgGrad then
+		item.bgGrad.Color = ColorSequence.new(t.bgTop, t.bgBottom)
+		item.bgGrad.Transparency = t.bgTransparency
+	end
+	if item.innerStroke then
+		item.innerStroke.Color = t.stroke
+		item.innerStroke.Transparency = t.strokeTransparency
+	end
+	if item.titleLabel then
+		item.titleLabel.TextColor3 = t.title
+		item.titleLabel.TextStrokeTransparency = t.textStroke
+	end
+	if item.messageLabel then
+		item.messageLabel.TextColor3 = t.message
+		item.messageLabel.TextStrokeTransparency = t.textStroke
+	end
+	if item.iconHolder then
+		item.iconHolder.BackgroundColor3 = t.iconBg
+		item.iconHolder.BackgroundTransparency = t.iconBgTransparency
+	end
+	if item.iconStroke then
+		item.iconStroke.Color = t.iconStroke
+		item.iconStroke.Transparency = t.iconStrokeTransparency
+	end
+	if item.iconGrad then
+		item.iconGrad.Color = ColorSequence.new(t.iconGradTop, t.iconGradBottom)
+		item.iconGrad.Transparency = t.iconGradTransparency
+	end
+	if item.track then
+		item.track.BackgroundColor3 = t.track
+		item.track.BackgroundTransparency = t.trackTransparency
+	end
+end
+
+function CrystalMoon.new(config)
 	config = config or {}
 	local self = setmetatable({}, CrystalMoon)
 
+	self.themeName = config.Theme or "dark"
+	if not crystalThemes[self.themeName] then
+		self.themeName = "dark"
+	end
+	self.theme = crystalThemes[self.themeName]
+
 	self.cfg = {
-		maxNotifications = config.MaxNotifications or CrystalDefaults.maxNotifications,
-		defaultDuration = config.DefaultDuration or CrystalDefaults.defaultDuration,
-		width = config.Width or CrystalDefaults.width,
-		minWidth = config.MinWidth or CrystalDefaults.minWidth,
-		maxWidth = config.MaxWidth or CrystalDefaults.maxWidth,
-		slideInTime = config.SlideInTime or CrystalDefaults.slideInTime,
-		slideOutTime = config.SlideOutTime or CrystalDefaults.slideOutTime,
-		repositionTime = config.RepositionTime or CrystalDefaults.repositionTime,
-		soundVolume = config.SoundVolume or CrystalDefaults.soundVolume,
-		displayOrder = config.DisplayOrder or CrystalDefaults.displayOrder,
+		maxNotifications = config.MaxNotifications or crystalDefaults.maxNotifications,
+		defaultDuration = config.DefaultDuration or crystalDefaults.defaultDuration,
+		width = config.Width or crystalDefaults.width,
+		minWidth = config.MinWidth or crystalDefaults.minWidth,
+		maxWidth = config.MaxWidth or crystalDefaults.maxWidth,
+		slideInTime = config.SlideInTime or crystalDefaults.slideInTime,
+		slideOutTime = config.SlideOutTime or crystalDefaults.slideOutTime,
+		repositionTime = config.RepositionTime or crystalDefaults.repositionTime,
+		soundVolume = config.SoundVolume or crystalDefaults.soundVolume,
+		displayOrder = config.DisplayOrder or crystalDefaults.displayOrder,
 	}
 
 	local ds = config.DefaultSoundId
-	if ds == nil then ds = CrystalDefaults.defaultSoundId end
+	if ds == nil then ds = crystalDefaults.defaultSoundId end
 	self.cfg.defaultSoundId = ds
 
 	self.items = {}
 	self.nextId = 0
 	self.destroyed = false
-	self.theme = config.Theme or CrystalTheme
 
 	self:refreshMetrics()
 
 	local parent = config.Parent
 	if not parent then
-		parent = coreGui or getCoreGui()
+		local player = crystalPlayers.LocalPlayer
+		if player then
+			parent = player:WaitForChild("PlayerGui")
+		else
+			local sg = Instance.new("ScreenGui")
+			sg.Name = "CrystalMoon"
+			sg.Parent = game:GetService("CoreGui")
+			parent = sg
+		end
 	end
 
 	local gui = Instance.new("ScreenGui")
@@ -695,19 +832,36 @@ function CrystalMoon.new(config, coreGui)
 	return self
 end
 
+function CrystalMoon:SetTheme(name)
+	if not crystalThemes[name] then return false end
+	self.themeName = name
+	self.theme = crystalThemes[name]
+
+	for _, item in ipairs(self.items) do
+		if not item.removing and item.wrapper then
+			crystalApplyThemeToItem(item, self.theme)
+		end
+	end
+	return true
+end
+
+function CrystalMoon:GetTheme()
+	return self.themeName
+end
+
 function CrystalMoon:refreshMetrics()
 	self.isMobile = crystalDetectMobile()
-	local style = self.isMobile and CrystalMobileStyle or CrystalDesktopStyle
+	local style = self.isMobile and crystalMobileStyle or crystalDesktopStyle
 
 	local cam = workspace.CurrentCamera
 	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
 
 	local pad = style.padding
-	local avail = math.max(style.minWidth, vp.X - pad * 2)
+	local avail = math.max(140, vp.X - pad * 2)
 
 	local width
 	if self.isMobile then
-		width = avail
+		width = math.min(avail, style.maxWidth)
 	else
 		local lo = math.min(self.cfg.minWidth, avail)
 		local hi = math.min(self.cfg.maxWidth, avail)
@@ -729,6 +883,7 @@ end
 function CrystalMoon:onViewportChanged()
 	if self.destroyed then return end
 	self:refreshMetrics()
+
 	for _, item in ipairs(self.items) do
 		if not item.removing then
 			self:applyMetrics(item)
@@ -739,10 +894,12 @@ end
 
 function CrystalMoon:applyMetrics(item)
 	local m = self.metrics
-	local textW = math.max(0, m.width - 28 - m.iconSize - 12)
+	local textW = math.max(0, m.width - 20 - m.iconSize - 10)
+
 	item.width = m.width
 	item.wrapper.Size = UDim2.new(0, m.width, 0, item.lastHeight or 0)
 	item.textCol.Size = UDim2.new(0, textW, 0, 0)
+
 	if item.iconHolder then
 		item.iconHolder.Size = UDim2.new(0, m.iconSize, 0, m.iconSize)
 	end
@@ -759,7 +916,7 @@ function CrystalMoon:createNotification(data, id)
 	local t = self.theme
 	local width = m.width
 	local pad = m.padding
-	local accent = data.Accent or t.accent
+	local accent = data.Accent or crystalAccentColor
 
 	local wrapper = Instance.new("Frame")
 	wrapper.Name = "Notif_" .. id
@@ -770,9 +927,12 @@ function CrystalMoon:createNotification(data, id)
 	wrapper.BorderSizePixel = 0
 	wrapper.Parent = self.gui
 
+	local initialOffset = width + pad + 20
+
 	local inner = Instance.new("Frame")
 	inner.Name = "Body"
 	inner.Size = UDim2.new(1, 0, 0, 0)
+	inner.Position = UDim2.new(0, -initialOffset, 0, 0)
 	inner.AutomaticSize = Enum.AutomaticSize.Y
 	inner.BackgroundColor3 = Color3.new(1, 1, 1)
 	inner.BorderSizePixel = 0
@@ -786,17 +946,14 @@ function CrystalMoon:createNotification(data, id)
 	local bgGrad = Instance.new("UIGradient")
 	bgGrad.Color = ColorSequence.new(t.bgTop, t.bgBottom)
 	bgGrad.Rotation = 135
-	bgGrad.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.02),
-		NumberSequenceKeypoint.new(1, 0.06),
-	})
+	bgGrad.Transparency = t.bgTransparency
 	bgGrad.Parent = inner
 
-	crystalMakeStroke(inner, t.stroke, 0.6, 1)
+	local innerStroke = crystalMakeStroke(inner, t.stroke, t.strokeTransparency, 1)
 
 	local up = Instance.new("UIPadding")
-	up.PaddingTop = UDim.new(0, m.isMobile and 11 or 13)
-	up.PaddingBottom = UDim.new(0, m.isMobile and 11 or 13)
+	up.PaddingTop = UDim.new(0, m.isMobile and 8 or 10)
+	up.PaddingBottom = UDim.new(0, m.isMobile and 8 or 10)
 	up.PaddingLeft = UDim.new(0, 0)
 	up.PaddingRight = UDim.new(0, 0)
 	up.Parent = inner
@@ -811,7 +968,7 @@ function CrystalMoon:createNotification(data, id)
 	local row = Instance.new("Frame")
 	row.Name = "Header"
 	row.LayoutOrder = 1
-	row.Size = UDim2.new(1, -28, 0, 0)
+	row.Size = UDim2.new(1, -20, 0, 0)
 	row.AutomaticSize = Enum.AutomaticSize.Y
 	row.BackgroundTransparency = 1
 	row.BorderSizePixel = 0
@@ -820,7 +977,7 @@ function CrystalMoon:createNotification(data, id)
 	local hList = Instance.new("UIListLayout")
 	hList.FillDirection = Enum.FillDirection.Horizontal
 	hList.SortOrder = Enum.SortOrder.LayoutOrder
-	hList.Padding = UDim.new(0, 12)
+	hList.Padding = UDim.new(0, 10)
 	hList.VerticalAlignment = Enum.VerticalAlignment.Top
 	hList.Parent = row
 
@@ -829,30 +986,29 @@ function CrystalMoon:createNotification(data, id)
 	iconHolder.LayoutOrder = 1
 	iconHolder.Size = UDim2.new(0, m.iconSize, 0, m.iconSize)
 	iconHolder.BackgroundColor3 = t.iconBg
+	iconHolder.BackgroundTransparency = t.iconBgTransparency
 	iconHolder.BorderSizePixel = 0
 	iconHolder.Parent = row
 
 	local ihCorner = Instance.new("UICorner")
-	ihCorner.CornerRadius = UDim.new(0, 11)
+	ihCorner.CornerRadius = UDim.new(0, 8)
 	ihCorner.Parent = iconHolder
 
-	local ihGrad = Instance.new("UIGradient")
-	ihGrad.Color = ColorSequence.new(
-		Color3.fromRGB(58, 52, 116),
-		Color3.fromRGB(34, 32, 72)
-	)
-	ihGrad.Rotation = 135
-	ihGrad.Parent = iconHolder
+	local iconGrad = Instance.new("UIGradient")
+	iconGrad.Color = ColorSequence.new(t.iconGradTop, t.iconGradBottom)
+	iconGrad.Rotation = 135
+	iconGrad.Transparency = t.iconGradTransparency
+	iconGrad.Parent = iconHolder
 
-	crystalMakeStroke(iconHolder, accent, 0.45, 1)
+	local iconStroke = crystalMakeStroke(iconHolder, t.iconStroke, t.iconStrokeTransparency, 1)
 
 	local iconUrl = crystalNormalizeAsset(data.Icon)
 	local hasIcon = iconUrl ~= ""
 
 	local iconImg = Instance.new("ImageLabel")
 	iconImg.Name = "Image"
-	iconImg.Size = UDim2.new(1, -16, 1, -16)
-	iconImg.Position = UDim2.new(0, 8, 0, 8)
+	iconImg.Size = UDim2.new(1, -12, 1, -12)
+	iconImg.Position = UDim2.new(0, 6, 0, 6)
 	iconImg.BackgroundTransparency = 1
 	iconImg.Image = iconUrl
 	iconImg.ImageColor3 = (data.IconTint == false) and Color3.new(1, 1, 1) or accent
@@ -862,7 +1018,7 @@ function CrystalMoon:createNotification(data, id)
 
 	local dot = Instance.new("Frame")
 	dot.Name = "Crystal"
-	dot.Size = UDim2.new(0, 12, 0, 12)
+	dot.Size = UDim2.new(0, 10, 0, 10)
 	dot.AnchorPoint = Vector2.new(0.5, 0.5)
 	dot.Position = UDim2.new(0.5, 0, 0.5, 0)
 	dot.BackgroundColor3 = Color3.new(1, 1, 1)
@@ -875,11 +1031,11 @@ function CrystalMoon:createNotification(data, id)
 	dotCorner.Parent = dot
 
 	local dotGrad = Instance.new("UIGradient")
-	dotGrad.Color = ColorSequence.new(accent, t.accentAlt)
+	dotGrad.Color = ColorSequence.new(accent, crystalAccentAltColor)
 	dotGrad.Rotation = 45
 	dotGrad.Parent = dot
 
-	local textW = math.max(0, width - 28 - m.iconSize - 12)
+	local textW = math.max(0, width - 20 - m.iconSize - 10)
 
 	local textCol = Instance.new("Frame")
 	textCol.Name = "TextColumn"
@@ -893,7 +1049,7 @@ function CrystalMoon:createNotification(data, id)
 	local tList = Instance.new("UIListLayout")
 	tList.FillDirection = Enum.FillDirection.Vertical
 	tList.SortOrder = Enum.SortOrder.LayoutOrder
-	tList.Padding = UDim.new(0, 3)
+	tList.Padding = UDim.new(0, 2)
 	tList.Parent = textCol
 
 	local rich = (data.RichText ~= false)
@@ -910,6 +1066,7 @@ function CrystalMoon:createNotification(data, id)
 		title.Font = Enum.Font.GothamBold
 		title.TextSize = m.titleSize
 		title.TextColor3 = t.title
+		title.TextStrokeTransparency = t.textStroke
 		title.TextXAlignment = Enum.TextXAlignment.Left
 		title.TextYAlignment = Enum.TextYAlignment.Top
 		title.TextWrapped = true
@@ -930,6 +1087,7 @@ function CrystalMoon:createNotification(data, id)
 		msg.Font = Enum.Font.Gotham
 		msg.TextSize = m.messageSize
 		msg.TextColor3 = t.message
+		msg.TextStrokeTransparency = t.textStroke
 		msg.TextXAlignment = Enum.TextXAlignment.Left
 		msg.TextYAlignment = Enum.TextYAlignment.Top
 		msg.TextWrapped = true
@@ -947,9 +1105,9 @@ function CrystalMoon:createNotification(data, id)
 		track = Instance.new("Frame")
 		track.Name = "ProgressTrack"
 		track.LayoutOrder = 2
-		track.Size = UDim2.new(1, -28, 0, 3)
+		track.Size = UDim2.new(1, -20, 0, 3)
 		track.BackgroundColor3 = t.track
-		track.BackgroundTransparency = 0.86
+		track.BackgroundTransparency = t.trackTransparency
 		track.BorderSizePixel = 0
 		track.Parent = inner
 
@@ -969,7 +1127,7 @@ function CrystalMoon:createNotification(data, id)
 		fCorner.Parent = fill
 
 		local fGrad = Instance.new("UIGradient")
-		fGrad.Color = ColorSequence.new(accent, t.accentAlt)
+		fGrad.Color = ColorSequence.new(accent, crystalAccentAltColor)
 		fGrad.Rotation = 0
 		fGrad.Parent = fill
 	end
@@ -989,9 +1147,16 @@ function CrystalMoon:createNotification(data, id)
 		inner = inner,
 		textCol = textCol,
 		fill = fill,
+		track = track,
 		iconHolder = iconHolder,
+		iconGrad = iconGrad,
+		iconStroke = iconStroke,
+		innerStroke = innerStroke,
+		bgGrad = bgGrad,
 		titleLabel = title,
 		messageLabel = msg,
+		dot = dot,
+		dotGrad = dotGrad,
 		width = width,
 		lastHeight = 0,
 		justCreated = true,
@@ -1023,7 +1188,9 @@ function CrystalMoon:relayout()
 	for _, item in ipairs(self.items) do
 		if not item.removing then
 			local h = item.wrapper.AbsoluteSize.Y
-			if h <= 0 then h = item.lastHeight or 0 end
+			if h <= 0 then
+				break
+			end
 			item.lastHeight = h
 
 			local targetPos = UDim2.new(1, -m.padding, 0, y)
@@ -1034,7 +1201,7 @@ function CrystalMoon:relayout()
 			else
 				local curY = item.wrapper.Position.Y.Offset
 				if math.abs(curY - y) > 0.5 then
-					TweenService:Create(
+					crystalTweenService:Create(
 						item.wrapper,
 						TweenInfo.new(self.cfg.repositionTime, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 						{ Position = targetPos }
@@ -1053,11 +1220,8 @@ function CrystalMoon:playSound(soundId)
 	if id == nil then id = self.cfg.defaultSoundId end
 	if id == nil or id == false or id == "" then return end
 
-	local url = crystalNormalizeAsset(id)
-	if url == "" then return end
-
 	local sound = Instance.new("Sound")
-	sound.SoundId = url
+	sound.SoundId = crystalNormalizeAsset(id)
 	sound.Volume = self.cfg.soundVolume
 	sound.Parent = self.soundFolder
 
@@ -1077,38 +1241,42 @@ function CrystalMoon:playSound(soundId)
 end
 
 function CrystalMoon:startNotification(item, data)
-	local m = self.metrics
 	local duration = data.Duration
 	if duration == nil then duration = self.cfg.defaultDuration end
 
-	local offset = item.width + m.padding + 20
-	item.inner.Position = UDim2.new(0, -offset, 0, 0)
+	task.spawn(function()
+		if self.destroyed or item.removing then return end
+		task.wait()
+		if self.destroyed or item.removing or not item.wrapper then return end
 
-	local slideIn = TweenService:Create(
-		item.inner,
-		TweenInfo.new(self.cfg.slideInTime, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
-		{ Position = UDim2.new(0, 0, 0, 0) }
-	)
-	slideIn:Play()
-	item.slideTween = slideIn
+		self:relayout()
 
-	if duration and duration > 0 then
-		if item.fill then
-			local progTween = TweenService:Create(
-				item.fill,
-				TweenInfo.new(duration, Enum.EasingStyle.Linear),
-				{ Size = UDim2.new(0, 0, 1, 0) }
-			)
-			progTween:Play()
-			item.progressTween = progTween
-		end
+		local slideIn = crystalTweenService:Create(
+			item.inner,
+			TweenInfo.new(self.cfg.slideInTime, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
+			{ Position = UDim2.new(0, 0, 0, 0) }
+		)
+		slideIn:Play()
+		item.slideTween = slideIn
 
-		item.timer = task.delay(duration, function()
-			if not self.destroyed then
-				self:Dismiss(item.id)
+		if duration and duration > 0 then
+			if item.fill then
+				local progTween = crystalTweenService:Create(
+					item.fill,
+					TweenInfo.new(duration, Enum.EasingStyle.Linear),
+					{ Size = UDim2.new(0, 0, 1, 0) }
+				)
+				progTween:Play()
+				item.progressTween = progTween
 			end
-		end)
-	end
+
+			item.timer = task.delay(duration, function()
+				if not self.destroyed then
+					self:Dismiss(item.id)
+				end
+			end)
+		end
+	end)
 end
 
 function CrystalMoon:destroyItem(item, instant)
@@ -1142,7 +1310,7 @@ function CrystalMoon:destroyItem(item, instant)
 	local m = self.metrics
 	local offset = item.width + m.padding + 20
 
-	local outTween = TweenService:Create(
+	local outTween = crystalTweenService:Create(
 		item.inner,
 		TweenInfo.new(self.cfg.slideOutTime, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
 		{ Position = UDim2.new(0, offset, 0, 0) }
@@ -1241,7 +1409,8 @@ local function getCrystalMoon(coreGui)
 	CrystalInstance = CrystalMoon.new({
 		DefaultSoundId = Notification.DefaultSoundId,
 		SoundVolume = Notification.DefaultVolume,
-	}, coreGui)
+		Parent = coreGui,
+	})
 	return CrystalInstance
 end
 
@@ -1252,7 +1421,7 @@ function Notification.CrystalMoon(self, opts)
 		Title = opts.Title or "Notification",
 		Message = opts.Message or opts.Description or "",
 		Duration = opts.Duration,
-		Icon = opts.Icon,
+		Icon = opts.Icon or self.CrystalMoonIcon,
 		Accent = opts.Accent,
 		IconTint = opts.IconTint,
 		RichText = opts.RichText,
@@ -1272,6 +1441,13 @@ function Notification.Notify(self, opts)
 	else
 		return self:CrystalMoon(opts)
 	end
+end
+
+function Notification.SetCrystalTheme(self, name)
+	if CrystalInstance then
+		return CrystalInstance:SetTheme(name)
+	end
+	return false
 end
 
 function Notification.Dismiss(self)
