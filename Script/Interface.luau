@@ -1,7 +1,12 @@
 local UIX, RUN = ...
+RUN = RUN or "CrystalMoon"
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local genv = (getgenv and getgenv()) or _G
+
+if type(genv[RUN]) == "table" and genv[RUN].Interface and genv[RUN].Interface.Library then
+    return genv[RUN].Interface.Lib
+end
 
 local REPO = "https://raw.githubusercontent.com/StatLight-Team/Obsidian/main/"
 local CACHE = tostring(os.time())
@@ -45,6 +50,9 @@ Library:OnUnload(function()
     genv.__obsidian_save  = nil
     genv[RUN .. "_run"]   = nil
     if genv[RUN .. "_privDestroy"] then pcall(genv[RUN .. "_privDestroy"]) end
+    if type(genv[RUN]) == "table" and genv[RUN].Interface and genv[RUN].Interface.Library == Library then
+        genv[RUN].Interface = nil
+    end
 end)
 
 ThemeManager.BuiltInThemes = {
@@ -896,5 +904,16 @@ function Lib:CreateWindow(a, b)
     table.insert(Lib.Windows, self)
     return self
 end
+
+if type(genv[RUN]) ~= "table" then
+    genv[RUN] = {}
+end
+genv[RUN].Interface = {
+    Lib          = Lib,
+    Library      = Library,
+    SaveManager  = SaveManager,
+    ThemeManager = ThemeManager,
+    Config       = Lib.Config,
+}
 
 return Lib
