@@ -48,6 +48,15 @@ local Config = {
     TeamCheck = false,
     VisibleCheck = false,
     AliveCheck = true,
+
+    PlayersEnabled = true,
+    ObjectsEnabled = true,
+
+    ShowDot = false,
+    DotSize = 8,
+    DotOutline = true,
+    DotOutlineColor = Color3.fromRGB(255, 255, 255),
+    DotOutlineThickness = 1,
 }
 
 local unloaded = false
@@ -92,10 +101,22 @@ local AdornFolder = Instance.new("Folder")
 AdornFolder.Name = "sl_adorn_" .. tostring(math.random(100000, 999999))
 AdornFolder.Parent = Workspace
 
+local function getOwnerPlayer(obj)
+    if not obj then return nil end
+    local model = obj:IsA("Model") and obj or obj.Parent
+    if not model then return nil end
+    if not model:IsA("Model") then return nil end
+    local ok, plr = pcall(function() return Players:GetPlayerFromCharacter(model) end)
+    if ok then return plr end
+    return nil
+end
+
 local function getPosition(obj)
     if obj:IsA("Model") then
         local ok, pivot = pcall(function() return obj:GetPivot() end)
         if ok then return pivot.Position end
+        local ok2, cf = pcall(function() return (obj:GetBoundingBox()) end)
+        if ok2 and cf then return cf.Position end
         local pp = obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
         if pp then return pp.Position end
         return Vector3.zero
@@ -107,11 +128,21 @@ local function getSize(obj)
     if obj:IsA("Model") then
         local ok, _, size = pcall(function() return obj:GetBoundingBox() end)
         if ok and size and size.Magnitude > 0 then return size end
+        local ok2, ext = pcall(function() return obj:GetExtentsSize() end)
+        if ok2 and ext and ext.Magnitude > 0 then return ext end
         local pp = obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
         if pp then return pp.Size end
         return Vector3.new(4, 5, 2)
     end
     return obj.Size
+end
+
+local function getAdornee(obj)
+    if obj:IsA("BasePart") then return obj end
+    if obj:IsA("Model") then
+        return obj.PrimaryPart or obj:FindFirstChildWhichIsA("BasePart")
+    end
+    return nil
 end
 
 local function makeElement(obj, text, color)
@@ -225,6 +256,45 @@ local function makeElement(obj, text, color)
         end
     end
 
+    local adornee = getAdornee(obj)
+    if adornee then
+        e.adornee = adornee
+        e.bill = Instance.new("BillboardGui")
+        e.bill.Name = "sl_dot_" .. newId()
+        e.bill.AlwaysOnTop = true
+        e.bill.Size = UDim2.new(0, 60, 0, 60)
+        e.bill.MaxDistance = Config.MaxDistance > 0 and Config.MaxDistance or 1e9
+        e.bill.ResetOnSpawn = false
+        e.bill.Adornee = adornee
+        e.bill.Enabled = false
+        e.bill.Parent = Gui
+
+        local targetPos = getPosition(obj)
+        local offset = targetPos - adornee.Position
+        if offset.Magnitude > 0.01 then
+            e.bill.StudsOffsetWorldSpace = offset
+        end
+
+        e.dotFrame = Instance.new("Frame")
+        e.dotFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+        e.dotFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+        e.dotFrame.Size = UDim2.new(0, Config.DotSize, 0, Config.DotSize)
+        e.dotFrame.BackgroundColor3 = color
+        e.dotFrame.BorderSizePixel = 0
+        e.dotFrame.Parent = e.bill
+
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(1, 0)
+        corner.Parent = e.dotFrame
+
+        if Config.DotOutline then
+            local stroke = Instance.new("UIStroke")
+            stroke.Thickness = Config.DotOutlineThickness
+            stroke.Color = Config.DotOutlineColor
+            stroke.Parent = e.dotFrame
+        end
+    end
+
     return e
 end
 
@@ -239,6 +309,7 @@ local function destroyElement(e)
     if e.tracer then pcall(function() e.tracer:Destroy() end) end
     if e.arrow then e.arrow:Destroy() end
     if e.triangle then pcall(function() e.triangle:Remove() end) end
+    if e.bill then e.bill:Destroy() end
     elements[e.obj] = nil
 end
 
@@ -248,6 +319,7 @@ local function hideElement(e)
     if e.tracer then e.tracer.Visible = false end
     e.arrow.Visible = false
     if e.triangle then e.triangle.Visible = false end
+    if e.bill then e.bill.Enabled = false end
     if e.adorns then
         for _, a in pairs(e.adorns) do
             if a then a.Visible = false end
@@ -257,9 +329,7 @@ end
 
 local function isTeammate(obj)
     if not Config.TeamCheck then return false end
-    local model = obj:IsA("Model") and obj or obj.Parent
-    if not model then return false end
-    local plr = Players:GetPlayerFromCharacter(model)
+    local plr = getOwnerPlayer(obj)
     if not plr or plr == LocalPlayer then return false end
     if not plr.Team or not LocalPlayer.Team then return false end
     return plr.Team == LocalPlayer.Team
@@ -452,6 +522,16 @@ local function refresh(e)
         return
     end
 
+    local isPlayerESP = getOwnerPlayer(obj) ~= nil
+    if isPlayerESP and not Config.PlayersEnabled then
+        hideElement(e)
+        return
+    end
+    if not isPlayerESP and not Config.ObjectsEnabled then
+        hideElement(e)
+        return
+    end
+
     if isTeammate(obj) or not isAlive(obj) or not isVisible(obj) then
         hideElement(e)
         return
@@ -474,6 +554,7 @@ local function refresh(e)
     if e.tracer then e.tracer.Visible = false end
     e.arrow.Visible = false
     if e.triangle then e.triangle.Visible = false end
+    if e.bill then e.bill.Enabled = false end
     for _, a in pairs(e.adorns) do
         if a then a.Visible = false end
     end
@@ -497,6 +578,17 @@ local function refresh(e)
             e.adorns.cylinder.Visible = true
             e.adorns.cylinder.Color3 = Config.UseElementColorForAdornment and color or Config.AdornmentColor
             e.adorns.cylinder.Transparency = Config.AdornmentTransparency
+        end
+
+        if e.bill then
+            if Config.ShowDot then
+                e.bill.Enabled = true
+                if e.dotFrame then
+                    e.dotFrame.BackgroundColor3 = color
+                end
+            else
+                e.bill.Enabled = false
+            end
         end
 
         if Config.Tracers and e.tracer then
@@ -592,12 +684,20 @@ function API:Add(object, text, color)
     return e
 end
 
+function API:AddObject(object, text, color)
+    return API:Add(object, text, color)
+end
+
 function API:Remove(object)
     local e = elements[object]
     if e then
         e.active = false
         destroyElement(e)
     end
+end
+
+function API:RemoveObject(object)
+    return API:Remove(object)
 end
 
 function API:Update(object, text, color)
