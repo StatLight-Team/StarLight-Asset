@@ -11,7 +11,3 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/StatLight-Team/StarLi
 ```
 
 StarLight Asset
-
-You can use and modify it freely
-Thanks to Articles-Hub for the translation
-Link:https://raw.githubusercontent.com/Articles-Hub/ROBLOXScript/refs/heads/main/Translate/Config
