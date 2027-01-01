@@ -914,6 +914,9 @@ genv[RUN].Interface = {
     SaveManager  = SaveManager,
     ThemeManager = ThemeManager,
     Config       = Lib.Config,
+    RepoAsset    = Asset,
+    Asset        = Asset,
+    Repo         = REPO,
 }
 
 return Lib
